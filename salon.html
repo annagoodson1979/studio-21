@@ -4,69 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Studio 21&trade; | Salon</title>
-    <link rel="stylesheet" href="styles.css?v=20260819c" />
+    <link rel="stylesheet" href="styles.css?v=20261214a" />
   </head>
   <body>
-    <header class="site-header">
-      <button class="menu-toggle" type="button">Menu</button>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="#services">Services</a>
-        <a href="https://salon.astudio21.com/booking">New Clients</a>
-        <details class="nav-access">
-          <summary>Existing Clients</summary>
-          <form class="nav-access-form" data-client-portal-form>
-            <input name="clientCode" type="text" autocomplete="off" placeholder="Access code" required />
-            <button type="submit">Enter</button>
-            <p class="nav-access-message" data-portal-message aria-live="polite"></p>
-          </form>
-        </details>
-        <a href="contact.html">Contact</a>
+    <main class="salon-welcome" aria-label="Studio 21 Salon welcome">
+      <h1 class="sr-only">Studio 21&trade; Salon</h1>
+      <img class="salon-welcome-logo" src="images/salon.png?v=20260730e" alt="Studio 21 Salon floral logo" />
+      <nav class="salon-welcome-actions" aria-label="Studio 21 Salon choices">
+        <div><strong>NEW CLIENTS</strong><a href="https://salon.astudio21.com/booking">ENTER</a></div>
+        <div><strong>EXISTING CLIENTS</strong><a href="https://salon.astudio21.com/client">ENTER</a></div>
+        <div><strong>CONTACT</strong><button type="button" data-salon-contact-open>ENTER</button></div>
       </nav>
-    </header>
-
-    <main class="page-shell salon-shell">
-      <section class="page-card salon-landing-card" aria-label="Studio 21 Salon">
-        <div class="salon-landing-art" aria-label="Studio 21 Salon floral artwork"></div>
-        <h1 class="sr-only">Studio 21&trade; | Salon</h1>
-      </section>
-
-      <section class="salon-content-card">
-        <p id="services" class="section-kicker">New Services</p>
-
-        <div class="service-list">
-          <article>
-            <h2>Hair Services</h2>
-            <p>Highlights, conditioning care, color, styling, maintenance, and hair loss treatment plans with a five-week take-home prescription. <a class="detail-link" href="https://www.vagaro.com/astudio21/services" target="_blank" rel="noopener noreferrer">Click for more details.</a></p>
-          </article>
-          <article>
-            <h2>PAI System Treatments</h2>
-            <p>Introducing elevated treatment experiences designed for scalp care, restoration, shine, and a more intentional salon visit. <a class="detail-link" href="https://www.vagaro.com/astudio21/services" target="_blank" rel="noopener noreferrer">Click for more details.</a></p>
-          </article>
-          <article>
-            <h2>Memberships Are Here</h2>
-            <p>Online booking, member perks, milestone celebrations, and new ways to give back are arriving inside Studio 21&trade;. <a class="detail-link" href="https://www.vagaro.com/astudio21/services" target="_blank" rel="noopener noreferrer">Click inside.</a></p>
-          </article>
-          <article>
-            <h2>Hair Loss Treatment Plans</h2>
-            <p>Focused options for men and women with personalized care, treatment support, and a five-week take-home prescription plan. More exciting updates are coming soon. <a class="detail-link" href="https://www.vagaro.com/astudio21/services" target="_blank" rel="noopener noreferrer">Click for more details.</a></p>
-          </article>
-        </div>
-      </section>
     </main>
 
+    <dialog class="salon-contact-dialog" data-salon-contact-dialog aria-labelledby="salon-contact-title">
+      <form method="dialog"><button class="salon-contact-close" aria-label="Close contact options">&times;</button></form>
+      <h2 id="salon-contact-title">CONTACT</h2>
+      <div class="salon-contact-actions">
+        <a href="tel:+12609002662">CALL</a>
+        <a href="sms:+12609002662">TEXT</a>
+        <a href="mailto:anna@astudio21.com">EMAIL</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Studio%2021%20Salon%20260-900-2662" target="_blank" rel="noopener noreferrer">LOCATION &amp; DIRECTIONS</a>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
-      <p>
-        <span>A Brand of Duyen An LLC</span>
-        <span class="footer-sep">|</span>
-        <span>(972) 900-7147</span>
-        <span class="footer-sep">|</span>
-        <span>anna@astudio21.com</span>
-        <span class="footer-sep">|</span>
-        <span>&copy; 2026</span>
-      </p>
+      <p><span>A Brand of Duyen An LLC</span><span class="footer-sep">|</span><span>(260) 900-2662</span><span class="footer-sep">|</span><span>anna@astudio21.com</span><span class="footer-sep">|</span><span>&copy; 2025</span></p>
     </footer>
 
-    <script src="script.js?v=20260819c"></script>
+    <script src="script.js?v=20260820e"></script>
+    <script>
+      const salonContactDialog = document.querySelector('[data-salon-contact-dialog]');
+      document.querySelector('[data-salon-contact-open]')?.addEventListener('click', () => salonContactDialog?.showModal());
+      salonContactDialog?.addEventListener('click', (event) => { if (event.target === salonContactDialog) salonContactDialog.close(); });
+    </script>
   </body>
 </html>
